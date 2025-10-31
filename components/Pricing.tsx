@@ -19,14 +19,24 @@ function PolarCheckoutButton({ productId, text = 'Buy Now', variant = 'black' }:
 
   const isWhite = variant === 'white'
   const buttonClasses = isWhite
-    ? "w-full bg-gray-200 text-black px-8 py-3 font-semibold text-lg rounded-full border border-gray-300"
-    : "w-full bg-black text-white/90 px-8 py-3 font-semibold text-lg rounded-full"
+    ? "w-full bg-gray-200 text-black px-8 py-3 font-semibold text-lg rounded-full border border-gray-300 cursor-pointer"
+    : "w-full bg-gradient-to-r from-[#c89b3c] to-[#f1d86f] text-black px-8 py-3 font-semibold text-lg rounded-full cursor-pointer transition-all duration-[400ms] ease-in-out"
 
   return (
     <motion.button
       whileTap={{ scale: 0.98 }}
       onClick={handleCheckout}
       className={buttonClasses}
+      style={!isWhite ? {
+        transition: 'box-shadow 0.4s ease',
+        boxShadow: 'none',
+      } : {}}
+      onMouseEnter={!isWhite ? (e) => {
+        e.currentTarget.style.boxShadow = '0 0 5px rgba(241, 216, 111, 0.5), 0 0 35px rgba(241, 216, 111, 0.3)';
+      } : undefined}
+      onMouseLeave={!isWhite ? (e) => {
+        e.currentTarget.style.boxShadow = 'none';
+      } : undefined}
     >
       {text}
     </motion.button>
