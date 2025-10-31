@@ -84,7 +84,7 @@ export default function Pricing() {
           {pricingPlans.map((plan, index) => {
             const isPro = plan.popular
             const cardClasses = isPro
-              ? "bg-gradient-to-br from-slate-800 via-indigo-900 to-slate-900 p-10 border border-indigo-400/70 rounded-xl relative overflow-hidden shadow-[0_0_20px_rgba(129,140,248,0.3)]"
+              ? "bg-gradient-to-br from-slate-800 via-blue-700 to-slate-900 p-10 border border-blue-400/70 rounded-xl relative overflow-hidden shadow-[0_0_20px_rgba(59,130,246,0.3)]"
               : "bg-black p-10 border border-white/40 rounded-xl relative overflow-hidden"
             
             return (
