@@ -77,7 +77,7 @@ export default function Hero() {
           >
             AI powered voice-to-text in any app.
             <br />
-            100% privacy, 100 languages.
+            100% private, 100 languages.
           </motion.p>
           
           <motion.div 

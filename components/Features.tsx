@@ -4,24 +4,19 @@ import { motion } from 'framer-motion'
 
 const features = [
   {
-    title: 'Feature One',
-    description: 'Describe your first key feature here. Explain what makes it special and how it benefits users.',
-    icon: '⚡',
+    title: 'Local processing',
+    description: '100% offline processing, no data leaves your device, 100% private.',
+    icon: '',
   },
   {
-    title: 'Feature Two',
-    description: 'Describe your second key feature here. Highlight unique capabilities or advantages.',
-    icon: '🎯',
+    title: 'Auto-detect language',
+    description: 'You can speak in any language, and WhisperNinja will automatically dictate it.',
+    icon: '',
   },
   {
-    title: 'Feature Three',
-    description: 'Describe your third key feature here. Showcase another compelling aspect of your app.',
-    icon: '🚀',
-  },
-  {
-    title: 'Feature Four',
-    description: 'Describe your fourth key feature here. Add any additional standout functionality.',
-    icon: '✨',
+    title: 'Works in Every App',
+    description: 'WhisperNinja will paste your text into any app you want.',
+    icon: '',
   },
 ]
 
@@ -37,10 +32,10 @@ export default function Features() {
           className="text-center mb-20"
         >
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight">
-            Powerful Features
+            Features
           </h2>
           <p className="text-xl text-white/70 max-w-2xl mx-auto font-light leading-relaxed">
-            Everything you need to get the job done efficiently
+            WhisperNinja lets you speak instead of type
           </p>
         </motion.div>
 
