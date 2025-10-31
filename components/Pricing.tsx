@@ -90,7 +90,7 @@ export default function Pricing() {
           {pricingPlans.map((plan, index) => {
             const isPro = plan.popular
             const cardClasses = isPro
-              ? "bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 p-10 border border-blue-500/30 hover:border-blue-400/50 transition-all duration-300 rounded-xl group relative overflow-hidden"
+              ? "bg-gradient-to-br from-slate-800 via-indigo-900 to-slate-900 p-10 border border-indigo-500/40 rounded-xl relative overflow-hidden"
               : "bg-black p-10 border border-white/20 hover:border-white/40 hover:bg-black transition-all duration-300 rounded-xl group relative overflow-hidden"
             
             return (
@@ -104,15 +104,15 @@ export default function Pricing() {
               >
                 <div className="relative z-10">
                   <h3 className="text-2xl font-bold text-white mb-3 tracking-tight">{plan.name}</h3>
-                  <div className={`mb-8 pb-8 border-b ${isPro ? 'border-white/20' : 'border-white/10'}`}>
+                  <div className={`mb-8 pb-8 border-b ${isPro ? 'border-white/25' : 'border-white/10'}`}>
                     <span className="text-6xl font-bold text-white">{plan.price}</span>
                     {plan.period && <span className="text-white/70 ml-2 text-lg">{plan.period}</span>}
                   </div>
                   <ul className="space-y-4 mb-10">
                     {plan.features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="flex items-start group/item">
+                      <li key={featureIndex} className="flex items-start">
                         <span className="text-white mr-3 font-bold text-lg flex-shrink-0">✓</span>
-                        <span className={`text-sm leading-relaxed group-hover/item:text-white transition-colors ${isPro ? 'text-white/90' : 'text-white/80'}`}>{feature}</span>
+                        <span className={`text-sm leading-relaxed ${isPro ? 'text-white' : 'text-white/80'}`}>{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -123,12 +123,9 @@ export default function Pricing() {
                   />
                 </div>
                 
-                {/* Hover gradient effect */}
+                {/* Hover gradient effect - only for Free card */}
                 {!isPro && (
                   <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/0 to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                )}
-                {isPro && (
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/0 to-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                 )}
               </motion.div>
             )
