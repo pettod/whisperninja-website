@@ -14,21 +14,35 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <motion.h1 
-            className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-          >
-            WhisperNinja
-          </motion.h1>
+          <div className="mb-6 overflow-visible" style={{ paddingBottom: '0.0em' }}>
+            <motion.h1 
+              className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight bg-clip-text text-transparent"
+              style={{
+                backgroundImage: 'linear-gradient(to bottom, #ffffff 0%, #f3f4f6 25%, #e5e7eb 50%, #d1d5db 75%, #9ca3af 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                textShadow: '0 1px 2px rgba(0,0,0,0.1)',
+                filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.15))',
+                lineHeight: '1.2',
+                overflow: 'visible',
+              }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1 }}
+            >
+              Write 3x faster, without
+              <br />
+              losing thought.
+            </motion.h1>
+          </div>
           <motion.p 
             className="text-xl md:text-2xl lg:text-3xl text-white mb-8 max-w-3xl mx-auto font-light leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Your powerful app tagline that captures attention and describes the value proposition
+            WhisperNinja
           </motion.p>
           <motion.p 
             className="text-lg text-white/70 mb-12 max-w-2xl mx-auto leading-relaxed"
@@ -36,8 +50,9 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            Add a compelling description of what your app does and why users should care about it.
-            This section is perfect for highlighting the main benefits.
+            AI powered voice-to-text in any app.
+            <br />
+            100% privacy, 100 languages.
           </motion.p>
           
           <motion.div 
