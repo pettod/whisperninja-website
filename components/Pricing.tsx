@@ -73,10 +73,10 @@ export default function Pricing() {
           className="text-center mb-20"
         >
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight">
-            Simple Pricing
+            Invest Once, Benefit Forever
           </h2>
           <p className="text-xl text-white/70 max-w-2xl mx-auto font-light leading-relaxed">
-            Choose the perfect plan for your needs
+            One payment. No recurring fees.
           </p>
         </motion.div>
 
@@ -129,7 +129,7 @@ export default function Pricing() {
           className="text-center mt-16"
         >
           <p className="text-white/60 text-sm">
-            All licenses include automatic license key delivery via email after purchase
+            Works only on Apple Silicon Macs · Requires macOS 14.0 or later
           </p>
         </motion.div>
       </div>
