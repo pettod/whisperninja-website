@@ -91,7 +91,7 @@ export default function Pricing() {
             const isPro = plan.popular
             const cardClasses = isPro
               ? "bg-gradient-to-br from-slate-800 via-indigo-900 to-slate-900 p-10 border border-indigo-400/70 rounded-xl relative overflow-hidden shadow-[0_0_20px_rgba(129,140,248,0.3)]"
-              : "bg-black p-10 border border-white/20 hover:border-white/40 hover:bg-black transition-all duration-300 rounded-xl group relative overflow-hidden"
+              : "bg-black p-10 border border-white/40 rounded-xl relative overflow-hidden"
             
             return (
               <motion.div
@@ -104,7 +104,7 @@ export default function Pricing() {
               >
                 <div className="relative z-10">
                   <h3 className="text-2xl font-bold text-white mb-3 tracking-tight">{plan.name}</h3>
-                  <div className={`mb-8 pb-8 border-b ${isPro ? 'border-white/25' : 'border-white/10'}`}>
+                  <div className={`mb-8 pb-8 border-b ${isPro ? 'border-white/25' : 'border-white/40'}`}>
                     <span className="text-6xl font-bold text-white">{plan.price}</span>
                     {plan.period && <span className="text-white/70 ml-2 text-lg">{plan.period}</span>}
                   </div>
@@ -122,11 +122,6 @@ export default function Pricing() {
                     variant={isPro ? 'black' : 'white'}
                   />
                 </div>
-                
-                {/* Hover gradient effect - only for Free card */}
-                {!isPro && (
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/0 to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                )}
               </motion.div>
             )
           })}
