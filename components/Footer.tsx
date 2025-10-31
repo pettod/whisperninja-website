@@ -12,7 +12,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-black text-white py-12 relative">
+    <footer className="text-white py-12 relative">
       {/* Gradient border that fades from edges */}
       <div 
         className="absolute top-0 left-0 right-0 h-px"

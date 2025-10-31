@@ -70,10 +70,7 @@ const pricingPlans = [
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="py-24 bg-black relative overflow-hidden">
-      {/* Subtle background effect */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black to-transparent opacity-50"></div>
-      
+    <section id="pricing" className="py-24 relative overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -83,7 +80,7 @@ export default function Pricing() {
           className="text-center mb-20"
         >
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight">
-            Invest Once, Benefit Forever
+            Pricing
           </h2>
           <p className="text-xl text-white/70 max-w-2xl mx-auto font-light leading-relaxed">
             One payment. No recurring fees.

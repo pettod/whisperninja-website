@@ -27,10 +27,7 @@ const features = [
 
 export default function Features() {
   return (
-    <section id="features" className="py-24 bg-black relative overflow-hidden">
-      {/* Subtle background effect */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black via-black to-transparent opacity-50"></div>
-      
+    <section id="features" className="py-24 relative overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
