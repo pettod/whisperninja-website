@@ -20,7 +20,7 @@ function PolarCheckoutButton({ productId, text = 'Buy Now', variant = 'black' }:
   const isWhite = variant === 'white'
   const buttonClasses = isWhite
     ? "w-full bg-gray-200 text-black px-8 py-3 font-semibold text-lg rounded-full transition-all duration-300 hover:bg-white hover:shadow-lg border border-gray-300 hover:border-gray-400"
-    : "w-full bg-black text-white/90 px-8 py-3 font-semibold text-lg rounded-full transition-all duration-300 hover:bg-gray-900 hover:text-white"
+    : "w-full bg-black text-white/90 px-8 py-3 font-semibold text-lg rounded-full transition-all duration-300 hover:bg-gray-900 hover:text-white relative overflow-hidden group"
 
   return (
     <motion.button
@@ -28,7 +28,10 @@ function PolarCheckoutButton({ productId, text = 'Buy Now', variant = 'black' }:
       onClick={handleCheckout}
       className={buttonClasses}
     >
-      {text}
+      <span className="relative z-10">{text}</span>
+      {!isWhite && (
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/10 via-transparent to-blue-600/10 rounded-full opacity-0 group-hover:opacity-60 transition-opacity duration-300 pointer-events-none"></div>
+      )}
     </motion.button>
   )
 }
