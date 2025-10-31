@@ -39,7 +39,7 @@ export default function Features() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="flex flex-wrap justify-center gap-6">
           {features.map((feature, index) => (
             <motion.div
               key={index}
@@ -47,7 +47,7 @@ export default function Features() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-black p-8 hover:bg-black transition-all duration-300 border border-white/10 hover:border-white/30 rounded-xl group relative overflow-hidden"
+              className="bg-black p-8 hover:bg-black transition-all duration-300 border border-white/10 hover:border-white/30 rounded-xl group relative overflow-hidden w-full max-w-[280px]"
             >
               {/* Hover glow effect */}
               <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/0 to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
