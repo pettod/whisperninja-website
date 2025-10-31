@@ -2,22 +2,79 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import { useState, useEffect } from 'react'
+
+const titleText = "Write 3x faster, without\nlosing a thought."
 
 export default function Hero() {
+  const [showText, setShowText] = useState(false)
+  const [displayedText, setDisplayedText] = useState('')
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [animationComplete, setAnimationComplete] = useState(false)
+  const [showLogo, setShowLogo] = useState(false)
+  const [showSubtitle, setShowSubtitle] = useState(false)
+  const [showButton, setShowButton] = useState(false)
+
+  useEffect(() => {
+    // Show waves first, then transition to text (only once on page load)
+    const waveTimer = setTimeout(() => {
+      setShowText(true)
+    }, 2500) // Show waves for 2.5 seconds
+
+    return () => clearTimeout(waveTimer)
+  }, [])
+
+  useEffect(() => {
+    if (!showText) return
+
+    if (currentIndex < titleText.length) {
+      const timer = setTimeout(() => {
+        setDisplayedText(titleText.slice(0, currentIndex + 1))
+        setCurrentIndex(currentIndex + 1)
+      }, 50) // Fast letter-by-letter appearance
+
+      return () => clearTimeout(timer)
+    } else {
+      // Animation complete - show other elements in sequence
+      const completeTimer = setTimeout(() => {
+        setAnimationComplete(true)
+        // Show logo first
+        setShowLogo(true)
+        // Then show subtitle after delay
+        setTimeout(() => {
+          setShowSubtitle(true)
+          // Finally show button after another delay
+          setTimeout(() => {
+            setShowButton(true)
+          }, 300)
+        }, 300)
+      }, 500)
+
+      return () => clearTimeout(completeTimer)
+    }
+  }, [showText, currentIndex])
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Subtle grid pattern overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]"></div>
+      <motion.div 
+        className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: showLogo ? 1 : 0 }}
+        transition={{ duration: 0.6 }}
+      ></motion.div>
       
       {/* Bright orange-yellow glowing bubble behind logo */}
-      <div 
+      <motion.div 
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full pointer-events-none blur-3xl"
         style={{
           background: 'radial-gradient(circle, rgba(255, 217, 51, 0.5) 0%, rgba(255, 153, 0, 0.35) 25%, rgba(255, 128, 0, 0.2) 50%, transparent 75%)',
           transform: 'translate(-50%, -25%)',
           filter: 'blur(80px)',
         }}
-      ></div>
+        initial={{ opacity: 0 }}
+        animate={{ opacity: showLogo ? 1 : 0 }}
+        transition={{ duration: 0.6 }}
+      ></motion.div>
       
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <motion.div
@@ -28,8 +85,8 @@ export default function Hero() {
           <motion.div
             className="flex justify-center mb-8"
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.05 }}
+            animate={{ opacity: showLogo ? 1 : 0, y: showLogo ? 0 : 20 }}
+            transition={{ duration: 0.6 }}
           >
             <Image
               src="/logo.png"
@@ -41,39 +98,106 @@ export default function Hero() {
             />
           </motion.div>
           <div className="mb-6 overflow-visible" style={{ paddingBottom: '0.0em' }}>
-            <motion.h1 
-              className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight bg-clip-text text-transparent"
-              style={{
-                backgroundImage: 'radial-gradient(ellipse 120% 60% at 50% 50%, #ffffff 0%, #ffffff 15%, #f9fafb 25%, #f3f4f6 35%, #e5e7eb 45%, #d1d5db 60%, #9ca3af 75%, #6b7280 90%, #4b5563 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                textShadow: '0 2px 4px rgba(0,0,0,0.2), 0 0 20px rgba(255,255,255,0.1)',
-                filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.25))',
-                lineHeight: '1.2',
-                overflow: 'visible',
-              }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-            >
-              Write 3x faster, without
-              <br />
-              losing a thought.
-            </motion.h1>
+            {/* Audio Waves */}
+            <div className={`flex items-center justify-center gap-2 mb-8 ${showText ? 'opacity-0 h-0' : 'opacity-100 h-32'} transition-all duration-500`}>
+              {[...Array(50)].map((_, i) => {
+                // Generate stable random values for each bar based on index
+                const seed = (i * 7 + 13) % 100
+                const baseHeight = 20 + (i % 10) * 6
+                const maxHeight = baseHeight + 70
+                const variation1 = 0.3 + (seed * 0.003)
+                const variation2 = 0.5 + (seed * 0.004)
+                const variation3 = 0.8 + (seed * 0.005)
+                const variation4 = 0.6 + (seed * 0.0035)
+                const variation5 = 0.4 + (seed * 0.004)
+                
+                const scales = [
+                  variation1,
+                  variation2,
+                  variation3,
+                  variation4,
+                  variation5,
+                  variation2,
+                  variation1,
+                ]
+                
+                const duration = 0.4 + (seed % 3) * 0.1
+                
+                return (
+                  <motion.div
+                    key={i}
+                    className="rounded-full relative self-center"
+                    style={{
+                      width: '4px',
+                      height: `${baseHeight}px`,
+                      background: 'white',
+                      boxShadow: '0 0 8px rgba(255, 255, 255, 0.5), 0 0 16px rgba(255, 255, 255, 0.3)',
+                      transformOrigin: 'center',
+                    }}
+                    initial={{ scaleY: 0.3 }}
+                    animate={{
+                      scaleY: scales,
+                    }}
+                    transition={{
+                      duration: duration,
+                      repeat: Infinity,
+                      delay: i * 0.03,
+                      ease: 'easeInOut',
+                    }}
+                  />
+                )
+              })}
+            </div>
+
+            {/* Text appearing letter by letter */}
+            <div className={`${showText ? 'opacity-100 h-auto' : 'opacity-0 h-0'} transition-all duration-500`}>
+              <motion.h1 
+                className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight"
+                style={{
+                  color: currentIndex < titleText.length ? 'white' : 'transparent',
+                  backgroundImage: currentIndex >= titleText.length ? 'radial-gradient(ellipse 120% 60% at 50% 50%, #ffffff 0%, #ffffff 15%, #f9fafb 25%, #f3f4f6 35%, #e5e7eb 45%, #d1d5db 60%, #9ca3af 75%, #6b7280 90%, #4b5563 100%)' : 'none',
+                  WebkitBackgroundClip: currentIndex >= titleText.length ? 'text' : 'unset',
+                  WebkitTextFillColor: currentIndex >= titleText.length ? 'transparent' : 'white',
+                  backgroundClip: currentIndex >= titleText.length ? 'text' : 'unset',
+                  textShadow: '0 2px 4px rgba(0,0,0,0.2), 0 0 20px rgba(255,255,255,0.1)',
+                  filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.25))',
+                  lineHeight: '1.2',
+                  overflow: 'visible',
+                  transition: currentIndex >= titleText.length ? 'background-image 0.8s ease-in-out, -webkit-background-clip 0.8s ease-in-out, background-clip 0.8s ease-in-out' : 'none',
+                }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: showText ? 1 : 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                {displayedText.split('\n').map((line, lineIndex, lines) => (
+                  <span key={lineIndex}>
+                    {line}
+                    {lineIndex < lines.length - 1 && <br />}
+                  </span>
+                ))}
+                {currentIndex < titleText.length && (
+                  <motion.span
+                    className="inline-block w-0.5 h-16 md:h-20 lg:h-24 ml-1"
+                    style={{ backgroundColor: 'white' }}
+                    animate={{ opacity: [1, 0] }}
+                    transition={{ duration: 0.8, repeat: Infinity, ease: 'easeInOut' }}
+                  />
+                )}
+              </motion.h1>
+            </div>
           </div>
           <motion.p 
             className="text-xl md:text-2xl lg:text-3xl text-white mb-8 max-w-3xl mx-auto font-light leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            animate={{ opacity: showSubtitle ? 1 : 0, y: showSubtitle ? 0 : 20 }}
+            transition={{ duration: 0.6 }}
           >
           </motion.p>
           <motion.p 
             className="text-lg text-white/70 mb-12 max-w-2xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            animate={{ opacity: showSubtitle ? 1 : 0, y: showSubtitle ? 0 : 20 }}
+            transition={{ duration: 0.6 }}
           >
             AI powered voice-to-text in any app.
             <br />
@@ -83,8 +207,8 @@ export default function Hero() {
           <motion.div 
             className="flex justify-center items-center"
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            animate={{ opacity: showButton ? 1 : 0, y: showButton ? 0 : 20 }}
+            transition={{ duration: 0.6 }}
           >
             <motion.button
               whileTap={{ scale: 0.98 }}
