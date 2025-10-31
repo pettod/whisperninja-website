@@ -1,12 +1,14 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import Hero from '@/components/Hero'
 import Features from '@/components/Features'
 import Pricing from '@/components/Pricing'
 import Footer from '@/components/Footer'
 
 export default function Home() {
+  const [animationsComplete, setAnimationsComplete] = useState(false)
+  
   // Generate star positions - shared across all sections
   const stars = useMemo(() => {
     const starArray = []
@@ -31,6 +33,16 @@ export default function Home() {
     return starArray
   }, [])
 
+  // Listen for animation completion from Hero component
+  useEffect(() => {
+    const handleAnimationComplete = () => {
+      setAnimationsComplete(true)
+    }
+    
+    window.addEventListener('hero-animation-complete', handleAnimationComplete)
+    return () => window.removeEventListener('hero-animation-complete', handleAnimationComplete)
+  }, [])
+
   return (
     <main className="min-h-screen relative">
       {/* Starry sky background - fixed position, visible across all sections */}
@@ -45,6 +57,7 @@ export default function Home() {
               width: star.size,
               height: star.size,
               animationDelay: star.delay,
+              animationPlayState: animationsComplete ? 'paused' : 'running',
             }}
           />
         ))}

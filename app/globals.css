@@ -81,6 +81,8 @@ body {
   background: white;
   border-radius: 50%;
   animation: twinkle 3s ease-in-out infinite;
+  will-change: opacity, transform;
+  transform: translateZ(0); /* Hardware acceleration */
 }
 
 .star-slow {

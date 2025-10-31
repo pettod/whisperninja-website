@@ -46,6 +46,8 @@ export default function Hero() {
           // Finally show button after another delay
           setTimeout(() => {
             setShowButton(true)
+            // Dispatch event to signal all animations are complete
+            window.dispatchEvent(new CustomEvent('hero-animation-complete'))
           }, 300)
         }, 300)
       }, 500)
@@ -98,8 +100,9 @@ export default function Hero() {
             />
           </motion.div>
           <div className="mb-6 overflow-visible" style={{ paddingBottom: '0.0em' }}>
-            {/* Audio Waves */}
-            <div className={`flex items-center justify-center gap-2 mb-8 ${showText ? 'opacity-0 h-0' : 'opacity-100 h-32'} transition-all duration-500`}>
+            {/* Audio Waves - only render when visible to save CPU */}
+            {!showText && (
+            <div className="flex items-center justify-center gap-2 mb-8 h-32">
               {[...Array(50)].map((_, i) => {
                 // Generate stable random values for each bar based on index
                 const seed = (i * 7 + 13) % 100
@@ -148,6 +151,7 @@ export default function Hero() {
                 )
               })}
             </div>
+            )}
 
             {/* Text appearing letter by letter */}
             <div className={`${showText ? 'opacity-100 h-auto' : 'opacity-0 h-0'} transition-all duration-500`}>
