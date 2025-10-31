@@ -48,7 +48,7 @@ export default function Hero() {
           >
             <motion.button
               whileTap={{ scale: 0.98 }}
-              className="bg-gray-200 text-black px-10 py-5 font-semibold text-lg rounded-xl flex items-center gap-3 shadow-md border border-gray-300"
+              className="bg-gray-200 text-black px-10 py-5 font-semibold text-lg rounded-xl flex items-center gap-3 shadow-md border border-gray-300 cursor-pointer transition-all duration-[400ms] ease-in-out hover:bg-white hover:border-gray-400"
             >
               <svg 
                 className="w-5 h-5" 

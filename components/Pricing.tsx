@@ -19,7 +19,7 @@ function PolarCheckoutButton({ productId, text = 'Buy Now', variant = 'black' }:
 
   const isWhite = variant === 'white'
   const buttonClasses = isWhite
-    ? "w-full bg-gray-200 text-black px-8 py-3 font-semibold text-lg rounded-full border border-gray-300 cursor-pointer"
+    ? "w-full bg-gray-200 text-black px-8 py-3 font-semibold text-lg rounded-full border border-gray-300 cursor-pointer transition-all duration-[400ms] ease-in-out hover:bg-white hover:border-gray-400"
     : "w-full bg-gradient-to-r from-[#c89b3c] to-[#f1d86f] text-black px-8 py-3 font-semibold text-lg rounded-full cursor-pointer transition-all duration-[400ms] ease-in-out"
 
   return (
