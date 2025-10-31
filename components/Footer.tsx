@@ -1,13 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import Image from 'next/image'
-
-const socialLinks = [
-  { name: 'Twitter', url: 'https://twitter.com/yourhandle', icon: '🐦' },
-  { name: 'GitHub', url: 'https://github.com/yourhandle', icon: '💻' },
-  { name: 'LinkedIn', url: 'https://linkedin.com/in/yourhandle', icon: '💼' },
-]
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -22,62 +15,25 @@ export default function Footer() {
         }}
       ></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <Image
-                src="/logo.png"
-                alt="WhisperNinja Logo"
-                width={40}
-                height={40}
-                className="object-contain"
-              />
-              <h3 className="text-2xl font-bold tracking-tight">WhisperNinja</h3>
-            </div>
-            <p className="text-white/60 text-sm">
-              Your app description or company mission statement goes here.
-            </p>
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
+          <div className="flex items-center gap-3">
+            <Image
+              src="/logo.png"
+              alt="WhisperNinja Logo"
+              width={40}
+              height={40}
+              className="object-contain"
+            />
+            <h3 className="text-2xl font-bold tracking-tight">WhisperNinja</h3>
           </div>
           
-          <div>
-            <h4 className="text-lg font-semibold mb-4 tracking-tight">Quick Links</h4>
-            <ul className="space-y-2 text-white/60">
-              <li>
-                <a href="#pricing" className="hover:text-white transition-colors text-sm">
-                  Pricing
-                </a>
-              </li>
-              <li>
-                <a href="#features" className="hover:text-white transition-colors text-sm">
-                  Features
-                </a>
-              </li>
-              <li>
-                <a href="/support" className="hover:text-white transition-colors text-sm">
-                  Support
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-lg font-semibold mb-4 tracking-tight">Connect</h4>
-            <div className="flex space-x-4">
-              {socialLinks.map((social, index) => (
-                <motion.a
-                  key={index}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="text-xl hover:text-white transition-colors text-white/60"
-                  aria-label={social.name}
-                >
-                  {social.icon}
-                </motion.a>
-              ))}
-            </div>
+          <div className="flex gap-6 text-white/60 text-sm">
+            <a href="/privacy-policy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </a>
+            <a href="/terms-of-service" className="hover:text-white transition-colors">
+              Terms of Service
+            </a>
           </div>
         </div>
 
