@@ -68,7 +68,6 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            WhisperNinja
           </motion.p>
           <motion.p 
             className="text-lg text-white/70 mb-12 max-w-2xl mx-auto leading-relaxed"
