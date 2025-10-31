@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 
 const socialLinks = [
   { name: 'Twitter', url: 'https://twitter.com/yourhandle', icon: '🐦' },
@@ -23,7 +24,16 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
-            <h3 className="text-2xl font-bold mb-4 tracking-tight">WhisperNinja</h3>
+            <div className="flex items-center gap-3 mb-4">
+              <Image
+                src="/logo.png"
+                alt="WhisperNinja Logo"
+                width={40}
+                height={40}
+                className="object-contain"
+              />
+              <h3 className="text-2xl font-bold tracking-tight">WhisperNinja</h3>
+            </div>
             <p className="text-white/60 text-sm">
               Your app description or company mission statement goes here.
             </p>
