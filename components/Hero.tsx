@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 
 export default function Hero() {
   return (
@@ -14,6 +15,21 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
+          <motion.div
+            className="flex justify-center mb-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.05 }}
+          >
+            <Image
+              src="/logo.png"
+              alt="WhisperNinja Logo"
+              width={240}
+              height={240}
+              className="object-contain"
+              priority
+            />
+          </motion.div>
           <div className="mb-6 overflow-visible" style={{ paddingBottom: '0.0em' }}>
             <motion.h1 
               className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight bg-clip-text text-transparent"
@@ -33,7 +49,7 @@ export default function Hero() {
             >
               Write 3x faster, without
               <br />
-              losing thought.
+              losing a thought.
             </motion.h1>
           </div>
           <motion.p 
