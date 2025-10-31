@@ -9,6 +9,16 @@ export default function Hero() {
       {/* Subtle grid pattern overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]"></div>
       
+      {/* Bright orange-yellow glowing bubble behind logo */}
+      <div 
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full pointer-events-none blur-3xl"
+        style={{
+          background: 'radial-gradient(circle, rgba(255, 217, 51, 0.5) 0%, rgba(255, 153, 0, 0.35) 25%, rgba(255, 128, 0, 0.2) 50%, transparent 75%)',
+          transform: 'translate(-50%, -25%)',
+          filter: 'blur(80px)',
+        }}
+      ></div>
+      
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
