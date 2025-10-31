@@ -181,8 +181,12 @@ export default function Hero() {
                 ))}
                 {currentIndex < titleText.length && (
                   <motion.span
-                    className="inline-block w-0.5 h-16 md:h-20 lg:h-24 ml-1"
-                    style={{ backgroundColor: 'white' }}
+                    className="inline-block w-1 ml-1"
+                    style={{ 
+                      backgroundColor: 'white',
+                      height: '1em',
+                      verticalAlign: 'middle',
+                    }}
                     animate={{ opacity: [1, 0] }}
                     transition={{ duration: 0.8, repeat: Infinity, ease: 'easeInOut' }}
                   />
