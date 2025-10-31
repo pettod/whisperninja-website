@@ -37,3 +37,12 @@ next-env.d.ts
 
 # images
 *.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.webp
+*.ico
+
+# supabase
+.supabase

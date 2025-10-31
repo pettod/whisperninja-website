@@ -15,7 +15,7 @@ const features = [
     icon: '',
   },
   {
-    title: 'Works in Every App',
+    title: 'Works in every app',
     description: 'WhisperNinja will paste your spoken sentences into any text field you want.',
     icon: '',
   },
