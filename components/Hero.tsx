@@ -44,12 +44,12 @@ export default function Hero() {
             <motion.h1 
               className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight bg-clip-text text-transparent"
               style={{
-                backgroundImage: 'linear-gradient(to bottom, #ffffff 0%, #f3f4f6 25%, #e5e7eb 50%, #d1d5db 75%, #9ca3af 100%)',
+                backgroundImage: 'radial-gradient(ellipse 120% 60% at 50% 50%, #ffffff 0%, #ffffff 15%, #f9fafb 25%, #f3f4f6 35%, #e5e7eb 45%, #d1d5db 60%, #9ca3af 75%, #6b7280 90%, #4b5563 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
-                textShadow: '0 1px 2px rgba(0,0,0,0.1)',
-                filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.15))',
+                textShadow: '0 2px 4px rgba(0,0,0,0.2), 0 0 20px rgba(255,255,255,0.1)',
+                filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.25))',
                 lineHeight: '1.2',
                 overflow: 'visible',
               }}
