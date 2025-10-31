@@ -19,8 +19,8 @@ function PolarCheckoutButton({ productId, text = 'Buy Now', variant = 'black' }:
 
   const isWhite = variant === 'white'
   const buttonClasses = isWhite
-    ? "w-full bg-white text-black px-8 py-5 font-semibold text-lg hover:bg-white/90 rounded-xl transition-all duration-300 relative overflow-hidden group"
-    : "w-full bg-black text-white/90 px-8 py-5 font-semibold text-lg hover:text-white rounded-xl transition-all duration-300 relative overflow-hidden group"
+    ? "w-full bg-white text-black px-8 py-3 font-semibold text-lg hover:bg-white/90 rounded-full transition-all duration-300 relative overflow-hidden group"
+    : "w-full bg-black text-white/90 px-8 py-3 font-semibold text-lg hover:text-white rounded-full transition-all duration-300 relative overflow-hidden group"
 
   return (
     <motion.button
@@ -43,7 +43,7 @@ const pricingPlans = [
   {
     name: 'Free',
     price: '$0',
-    period: 'lifetime',
+    period: '',
     features: [
       'No sign-up required',
       '7-day free trial',
@@ -53,8 +53,8 @@ const pricingPlans = [
   },
   {
     name: 'Pro',
-    price: '$59',
-    period: 'one-time',
+    price: '$19',
+    period: 'lifetime',
     features: [
       'Works on 1 macOS device',
       'One-time purchase, lifetime access',
@@ -86,7 +86,7 @@ export default function Pricing() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {pricingPlans.map((plan, index) => {
             const isPro = plan.popular
             const cardClasses = isPro
