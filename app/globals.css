@@ -90,3 +90,18 @@ body {
 .star-bright {
   box-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 12px rgba(255, 255, 255, 0.4);
 }
+
+/* 3D Card Rotation Effect */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-3d:hover {
+  transform: translateY(-5px) 
+             rotateX(calc(5deg + var(--rotate-x, 0deg))) 
+             rotateY(calc(5deg + var(--rotate-y, 0deg)));
+  background: rgba(0, 0, 0, 0.8);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.5);
+}
