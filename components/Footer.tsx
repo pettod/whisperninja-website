@@ -15,7 +15,8 @@ export default function Footer() {
         }}
       ></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
           <div className="flex items-center gap-3">
             <Image
               src="/logo.png"
@@ -39,6 +40,7 @@ export default function Footer() {
 
         <div className="border-t border-white/5 pt-8 text-center text-white/60">
           <p className="text-sm">&copy; {currentYear} WhisperNinja. All rights reserved.</p>
+        </div>
         </div>
       </div>
     </footer>
