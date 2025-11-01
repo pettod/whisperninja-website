@@ -167,7 +167,9 @@ export default function Hero() {
                   filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.25))',
                   lineHeight: '1.2',
                   overflow: 'visible',
-                  transition: currentIndex >= titleText.length ? 'background-image 0.8s ease-in-out, -webkit-background-clip 0.8s ease-in-out, background-clip 0.8s ease-in-out' : 'none',
+                  transition: currentIndex >= titleText.length 
+                    ? 'background-image 0.8s ease-in-out, -webkit-background-clip 0.8s ease-in-out, background-clip 0.8s ease-in-out, color 0.8s ease-in-out, -webkit-text-fill-color 0.8s ease-in-out' 
+                    : 'none',
                 }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: showText ? 1 : 0 }}
