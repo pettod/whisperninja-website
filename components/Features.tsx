@@ -11,7 +11,7 @@ const features = [
   },
   {
     title: 'Whispering detected',
-    description: 'Whether in a busy office or a quiet library, WhisperNinja will hear you speaking silently.',
+    description: 'Whether in a busy office or a quiet library, WhisperNinja will hear you speaking ultra silently.',
     icon: '',
   },
   {
