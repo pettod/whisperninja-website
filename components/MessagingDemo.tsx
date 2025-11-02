@@ -390,7 +390,7 @@ export default function MessagingDemo() {
                   <motion.div
                     key="text"
                     className="relative pointer-events-none"
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{
