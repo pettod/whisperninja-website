@@ -36,7 +36,7 @@ export default function Features() {
             Features
           </h2>
           <p className="text-xl text-white/70 max-w-2xl mx-auto font-light leading-relaxed">
-            WhisperNinja lets you speak instead of type
+            WhisperNinja lets you speak to any app
           </p>
         </motion.div>
 
