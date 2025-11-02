@@ -38,7 +38,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/5 pt-8 text-center text-white/60">
+        <div className="pt-8 text-center text-white/60">
           <p className="text-sm">&copy; {currentYear} WhisperNinja. All rights reserved.</p>
         </div>
         </div>
