@@ -171,9 +171,19 @@ export default function MessagingDemo() {
   return (
     <section className="py-24 relative overflow-hidden">
       <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gray-950 border border-gray-700 rounded-2xl overflow-hidden shadow-2xl">
+        <div 
+          className="border border-gray-600 rounded-2xl overflow-hidden shadow-2xl"
+          style={{
+            background: 'radial-gradient(circle at center, rgba(35, 30, 65, 0.95) 0%, rgba(0, 0, 0, 0.95) 100%)',
+          }}
+        >
           {/* Chat Header */}
-          <div className="bg-gray-900/80 border-b border-gray-700 px-6 py-4 flex items-center justify-center gap-3">
+          <div 
+            className="border-b border-gray-600 px-6 py-4 flex items-center justify-center gap-3"
+            style={{
+              background: 'linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(28, 24, 55, 0.8) 50%, rgba(0, 0, 0, 0.8) 100%)',
+            }}
+          >
             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white font-bold">
               M
             </div>
@@ -224,7 +234,7 @@ export default function MessagingDemo() {
                   className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
                 >
                   <div className="flex items-center justify-center">
-                    <div className="flex flex-col items-center justify-center gap-2 px-4 py-3 bg-black/85 rounded-2xl min-h-[96px] border border-gray-600/50">
+                    <div className="flex flex-col items-center justify-center gap-2 px-4 py-3 bg-black/85 rounded-2xl min-h-[96px] border border-gray-500/60">
                       <div className="flex items-center gap-2" style={{ height: '80px' }}>
                         {[...Array(20)].map((_, i) => {
                           // Generate stable random values for each bar based on index
@@ -285,8 +295,13 @@ export default function MessagingDemo() {
           </div>
 
           {/* Input Field */}
-          <div className="border-t border-gray-700 px-6 py-4">
-            <div className="flex items-center gap-3 bg-gray-900/60 rounded-full px-4 py-3">
+          <div className="border-t border-gray-600 px-6 py-4">
+            <div 
+              className="flex items-center gap-3 rounded-full px-4 py-3"
+              style={{
+                backgroundColor: 'rgba(25, 25, 40, 0.7)',
+              }}
+            >
               <AnimatePresence mode="wait">
                 {transcribedText ? (
                   <motion.div
