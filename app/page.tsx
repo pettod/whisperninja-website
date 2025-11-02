@@ -68,30 +68,20 @@ export default function Home() {
       {/* Content sections - transparent backgrounds to show stars */}
       <div className="relative" style={{ zIndex: 2 }}>
         <Hero />
-        {/* Demo Video Section */}
-        <section className="py-24 relative overflow-hidden">
+        {/* Demo Section */}
+        <section className="pt-24 pb-0 relative overflow-hidden">
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="text-center mb-20"
+              className="text-center mb-2"
             >
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight">
                 Demo
               </h2>
-              <p className="text-xl text-white/70 max-w-2xl mx-auto font-light leading-relaxed">
-              </p>
             </motion.div>
-            <video
-              playsInline
-              controls
-              className="w-full rounded-xl shadow-2xl"
-            >
-              <source src="/demo.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
           </div>
         </section>
         <MessagingDemo />
