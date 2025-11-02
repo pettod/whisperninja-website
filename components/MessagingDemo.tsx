@@ -378,7 +378,7 @@ export default function MessagingDemo() {
           {/* Input Field */}
           <div className="border-t border-gray-600 px-6 py-4 flex-shrink-0">
             <div 
-              className={`flex gap-3 rounded-full px-4 py-3 ${transcribedText ? 'items-end' : 'items-center'}`}
+              className="flex gap-3 rounded-full px-4 py-3 items-center"
               style={{
                 backgroundColor: 'rgba(25, 25, 40, 0.7)',
                 minHeight: '48px',
@@ -395,6 +395,10 @@ export default function MessagingDemo() {
                     transition={{
                       duration: 0.4,
                       ease: 'easeOut',
+                    }}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
                     }}
                   >
                     <div className="w-full bg-transparent text-white text-sm relative">
