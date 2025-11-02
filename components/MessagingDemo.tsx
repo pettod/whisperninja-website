@@ -171,9 +171,9 @@ export default function MessagingDemo() {
   return (
     <section className="py-24 relative overflow-hidden">
       <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-black/90 border border-white/20 rounded-2xl overflow-hidden shadow-2xl">
+        <div className="bg-gray-950 border border-gray-700 rounded-2xl overflow-hidden shadow-2xl">
           {/* Chat Header */}
-          <div className="bg-black/50 border-b border-white/10 px-6 py-4 flex items-center justify-center gap-3">
+          <div className="bg-gray-900/80 border-b border-gray-700 px-6 py-4 flex items-center justify-center gap-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white font-bold">
               M
             </div>
@@ -224,7 +224,7 @@ export default function MessagingDemo() {
                   className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
                 >
                   <div className="flex items-center justify-center">
-                    <div className="flex flex-col items-center justify-center gap-2 px-4 py-3 bg-black/85 rounded-2xl min-h-[96px] border border-white/10">
+                    <div className="flex flex-col items-center justify-center gap-2 px-4 py-3 bg-black/85 rounded-2xl min-h-[96px] border border-gray-600/50">
                       <div className="flex items-center gap-2" style={{ height: '80px' }}>
                         {[...Array(20)].map((_, i) => {
                           // Generate stable random values for each bar based on index
@@ -285,8 +285,8 @@ export default function MessagingDemo() {
           </div>
 
           {/* Input Field */}
-          <div className="border-t border-white/10 px-6 py-4">
-            <div className="flex items-center gap-3 bg-white/5 rounded-full px-4 py-3">
+          <div className="border-t border-gray-700 px-6 py-4">
+            <div className="flex items-center gap-3 bg-gray-900/60 rounded-full px-4 py-3">
               <AnimatePresence mode="wait">
                 {transcribedText ? (
                   <motion.div
