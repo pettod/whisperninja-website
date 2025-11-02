@@ -406,7 +406,7 @@ export default function MessagingDemo() {
                       <span className="text-white text-sm break-words">
                         {transcribedText}
                         <motion.span
-                          className="inline-block w-0.5 h-4 bg-white ml-1 align-middle"
+                          className="inline-block w-0.5 h-4 bg-white align-middle"
                           style={{ verticalAlign: 'middle' }}
                           animate={{ opacity: [1, 1, 0, 0] }}
                           transition={{
