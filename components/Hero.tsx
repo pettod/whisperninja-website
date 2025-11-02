@@ -159,40 +159,62 @@ export default function Hero() {
                 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight"
                 style={{
                   color: currentIndex < titleText.length ? 'white' : 'transparent',
-                  backgroundImage: currentIndex >= titleText.length ? 'radial-gradient(ellipse 120% 60% at 50% 50%, #ffffff 0%, #ffffff 15%, #f9fafb 25%, #f3f4f6 35%, #e5e7eb 45%, #d1d5db 60%, #9ca3af 75%, #6b7280 90%, #4b5563 100%)' : 'none',
-                  WebkitBackgroundClip: currentIndex >= titleText.length ? 'text' : 'unset',
-                  WebkitTextFillColor: currentIndex >= titleText.length ? 'transparent' : 'white',
-                  backgroundClip: currentIndex >= titleText.length ? 'text' : 'unset',
-                  textShadow: '0 2px 4px rgba(0,0,0,0.2), 0 0 20px rgba(255,255,255,0.1)',
-                  filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.25))',
+                  textShadow: '0 2px 4px rgba(0,0,0,0.3), 0 0 40px rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.4), 0 0 60px rgba(255,255,255,0.1)',
+                  filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.3))',
                   lineHeight: '1.2',
                   overflow: 'visible',
                   transition: currentIndex >= titleText.length 
-                    ? 'background-image 0.8s ease-in-out, -webkit-background-clip 0.8s ease-in-out, background-clip 0.8s ease-in-out, color 0.8s ease-in-out, -webkit-text-fill-color 0.8s ease-in-out' 
+                    ? 'color 0.8s ease-in-out' 
                     : 'none',
                 }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: showText ? 1 : 0 }}
                 transition={{ duration: 0.3 }}
               >
-                {displayedText.split('\n').map((line, lineIndex, lines) => (
-                  <span key={lineIndex}>
-                    {line}
-                    {lineIndex < lines.length - 1 && <br />}
-                  </span>
-                ))}
-                {currentIndex < titleText.length && (
-                  <motion.span
-                    className="inline-block w-1 ml-1"
-                    style={{ 
-                      backgroundColor: 'white',
-                      height: '1em',
-                      verticalAlign: 'middle',
-                    }}
-                    animate={{ opacity: [1, 0] }}
-                    transition={{ duration: 0.8, repeat: Infinity, ease: 'easeInOut' }}
-                  />
-                )}
+                {displayedText.split('\n').map((line, lineIndex, lines) => {
+                  // Calculate character position: count all chars in previous lines plus newline chars
+                  let charsBeforeThisLine = 0
+                  for (let i = 0; i < lineIndex; i++) {
+                    charsBeforeThisLine += lines[i].length + 1 // +1 for the newline character
+                  }
+                  
+                  // Show cursor at the end of the current line being typed
+                  const showCursorOnThisLine = currentIndex < titleText.length && 
+                    currentIndex >= charsBeforeThisLine && 
+                    currentIndex <= charsBeforeThisLine + line.length
+                  
+                  return (
+                    <span 
+                      key={lineIndex}
+                      style={{
+                        backgroundImage: currentIndex >= titleText.length ? 'linear-gradient(90deg, #C0C0C0 0%, #FFFFFF 50%, #A0A0A0 100%)' : 'none',
+                        WebkitBackgroundClip: currentIndex >= titleText.length ? 'text' : 'unset',
+                        WebkitTextFillColor: currentIndex >= titleText.length ? 'transparent' : 'white',
+                        backgroundClip: currentIndex >= titleText.length ? 'text' : 'unset',
+                        display: 'inline-block',
+                        width: '100%',
+                        transition: currentIndex >= titleText.length 
+                          ? 'background-image 0.8s ease-in-out, -webkit-background-clip 0.8s ease-in-out, background-clip 0.8s ease-in-out, -webkit-text-fill-color 0.8s ease-in-out' 
+                          : 'none',
+                      }}
+                    >
+                      {line}
+                      {showCursorOnThisLine && (
+                        <motion.span
+                          className="inline-block w-1 ml-1"
+                          style={{ 
+                            backgroundColor: 'white',
+                            height: '1em',
+                            verticalAlign: 'middle',
+                          }}
+                          animate={{ opacity: [1, 0] }}
+                          transition={{ duration: 0.8, repeat: Infinity, ease: 'easeInOut' }}
+                        />
+                      )}
+                      {lineIndex < lines.length - 1 && <br />}
+                    </span>
+                  )
+                })}
               </motion.h1>
             </div>
           </div>
