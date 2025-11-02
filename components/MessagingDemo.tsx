@@ -444,7 +444,7 @@ export default function MessagingDemo() {
               </AnimatePresence>
             </div>
             <motion.div
-              animate={animationStep === 3 ? { scale: [1, 1.2, 1] } : {}}
+              animate={animationStep === 3 ? { scale: [1, 0.85, 1] } : {}}
               transition={{ duration: 0.3 }}
               className={`w-9 h-9 rounded-full flex items-center justify-center pointer-events-none ${
                 transcribedText
