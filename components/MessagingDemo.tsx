@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, AnimatePresence } from 'framer-motion'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 
 interface Message {
@@ -17,8 +17,42 @@ export default function MessagingDemo() {
   const [transcribedText, setTranscribedText] = useState('')
   const [showWaves, setShowWaves] = useState(false)
   const [animationStep, setAnimationStep] = useState(0)
+  const [hasStarted, setHasStarted] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  // Detect when component comes into view
+  useEffect(() => {
+    const currentRef = containerRef.current
+    if (!currentRef || hasStarted) return
+
+    let hasTriggered = false
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasTriggered) {
+            hasTriggered = true
+            setHasStarted(true)
+            observer.disconnect()
+          }
+        })
+      },
+      {
+        threshold: 0.3, // Start when 30% is visible
+        rootMargin: '-50px', // Start a bit before fully in view
+      }
+    )
+
+    observer.observe(currentRef)
+
+    return () => {
+      observer.disconnect()
+    }
+  }, [hasStarted])
 
   useEffect(() => {
+    if (!hasStarted) return
+
     let isMounted = true
     
     const sequence = async () => {
@@ -166,11 +200,18 @@ export default function MessagingDemo() {
     return () => {
       isMounted = false
     }
-  }, [])
+  }, [hasStarted])
 
   return (
     <section className="py-24 relative overflow-hidden">
-      <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <motion.div 
+        ref={containerRef}
+        className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+      >
         <div 
           className="border border-gray-600 rounded-2xl overflow-hidden shadow-2xl"
           style={{
@@ -382,7 +423,7 @@ export default function MessagingDemo() {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }
