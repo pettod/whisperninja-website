@@ -360,18 +360,21 @@ export default function MessagingDemo() {
                       ease: 'easeOut',
                     }}
                   >
-                    <div className="w-full bg-transparent text-white text-sm flex items-center relative">
-                      <span className="text-white text-sm">{transcribedText}</span>
-                      <motion.span
-                        className="inline-block w-0.5 h-4 bg-white ml-1"
-                        animate={{ opacity: [1, 1, 0, 0] }}
-                        transition={{
-                          duration: 1,
-                          repeat: Infinity,
-                          ease: 'linear',
-                          times: [0, 0.5, 0.5, 1],
-                        }}
-                      />
+                    <div className="w-full bg-transparent text-white text-sm relative">
+                      <span className="text-white text-sm break-words">
+                        {transcribedText}
+                        <motion.span
+                          className="inline-block w-0.5 h-4 bg-white ml-1 align-middle"
+                          style={{ verticalAlign: 'middle' }}
+                          animate={{ opacity: [1, 1, 0, 0] }}
+                          transition={{
+                            duration: 1,
+                            repeat: Infinity,
+                            ease: 'linear',
+                            times: [0, 0.5, 0.5, 1],
+                          }}
+                        />
+                      </span>
                     </div>
                   </motion.div>
                 ) : (
