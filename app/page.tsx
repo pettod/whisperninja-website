@@ -76,12 +76,12 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="text-center mb-2"
+              className="text-center mb-20"
             >
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight">
                 Demo
               </h2>
-              <p className="text-lg md:text-xl text-white/70 mt-4">
+              <p className="text-lg md:text-xl text-white/70">
                 Don't type, just speak
               </p>
             </motion.div>

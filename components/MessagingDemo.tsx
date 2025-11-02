@@ -231,7 +231,7 @@ export default function MessagingDemo() {
           background: rgba(255, 255, 255, 0.3);
         }
       `}} />
-      <section className="py-24 relative overflow-hidden">
+      <section className="pt-0 pb-24 relative overflow-hidden">
       <motion.div 
         ref={containerRef}
         className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8"
