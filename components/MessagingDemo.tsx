@@ -236,17 +236,21 @@ export default function MessagingDemo() {
                   <div className="flex items-center justify-center">
                     <div className="flex flex-col items-center justify-center gap-2 px-4 py-3 bg-black/85 rounded-2xl min-h-[96px] border border-gray-500/60">
                       <div className="flex items-center gap-2" style={{ height: '80px' }}>
-                        {[...Array(20)].map((_, i) => {
+                        {[...Array(12)].map((_, i) => {
                           // Generate stable random values for each bar based on index
                           const seed = (i * 7 + 13) % 100
-                          const baseHeight = 16 + (i % 10) * 3
+                          // Use symmetric base height - center bars taller, edges shorter
+                          const centerDistance = Math.abs(i - 5.5) / 5.5 // normalized distance from center
+                          const baseHeight = 25 + (1 - centerDistance * 0.5) * 35 // 25-60px range, centered
                           const maxHeight = 80
+                          const minHeight = 16
                           
-                          const variation1 = 0.3 + (seed * 0.003)
-                          const variation2 = 0.5 + (seed * 0.004)
-                          const variation3 = 0.8 + (seed * 0.005)
-                          const variation4 = 0.6 + (seed * 0.0035)
-                          const variation5 = 0.4 + (seed * 0.004)
+                          // More balanced variation factors
+                          const variation1 = 0.35 + (seed % 20) * 0.01
+                          const variation2 = 0.55 + (seed % 25) * 0.008
+                          const variation3 = 0.85 + (seed % 15) * 0.01
+                          const variation4 = 0.65 + (seed % 20) * 0.008
+                          const variation5 = 0.45 + (seed % 25) * 0.008
                           
                           const heights = [
                             baseHeight * variation1,
@@ -256,7 +260,7 @@ export default function MessagingDemo() {
                             baseHeight * variation5,
                             baseHeight * variation2,
                             baseHeight * variation1,
-                          ].map(h => Math.min(maxHeight, Math.max(16, h)))
+                          ].map(h => Math.min(maxHeight, Math.max(minHeight, h)))
                           
                           return (
                             <div
@@ -276,9 +280,9 @@ export default function MessagingDemo() {
                                   height: heights.map(h => `${h}px`),
                                 }}
                                 transition={{
-                                  duration: 0.4 + (seed % 3) * 0.1,
+                                  duration: 0.5 + (seed % 5) * 0.08,
                                   repeat: Infinity,
-                                  delay: i * 0.03,
+                                  delay: (i * 0.025) + (seed % 10) * 0.01,
                                   ease: 'easeInOut',
                                 }}
                               />
