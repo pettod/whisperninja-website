@@ -44,5 +44,8 @@ next-env.d.ts
 *.webp
 *.ico
 
+# video
+*.mp4
+
 # supabase
 .supabase
