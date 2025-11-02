@@ -10,8 +10,8 @@ const features = [
     icon: '',
   },
   {
-    title: 'Auto-detect language',
-    description: 'You can speak in any language, and WhisperNinja will automatically dictate it.',
+    title: 'Whispering detected',
+    description: 'Whether in a busy office or a quiet library, WhisperNinja will hear you speaking silently.',
     icon: '',
   },
   {
