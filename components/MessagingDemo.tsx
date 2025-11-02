@@ -376,7 +376,7 @@ export default function MessagingDemo() {
           </div>
 
           {/* Input Field */}
-          <div className="border-t border-gray-600 px-6 py-3 flex-shrink-0 flex items-center gap-3">
+          <div className="border-t border-gray-600 px-6 py-3 flex-shrink-0 flex items-end gap-3">
             <div 
               className="flex-1 px-4 py-2 flex items-center"
               style={{
@@ -446,7 +446,7 @@ export default function MessagingDemo() {
             <motion.div
               animate={animationStep === 3 ? { scale: [1, 1.2, 1] } : {}}
               transition={{ duration: 0.3 }}
-              className={`w-8 h-8 rounded-full flex items-center justify-center pointer-events-none ${
+              className={`w-9 h-9 rounded-full flex items-center justify-center pointer-events-none ${
                 transcribedText
                   ? 'bg-blue-500 text-white'
                   : 'bg-white/10 text-white/40'
