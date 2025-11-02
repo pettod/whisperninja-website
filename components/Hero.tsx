@@ -185,17 +185,22 @@ export default function Hero() {
                   return (
                     <span 
                       key={lineIndex}
-                      style={{
-                        backgroundImage: currentIndex >= titleText.length ? 'linear-gradient(90deg, #C0C0C0 0%, #FFFFFF 50%, #A0A0A0 100%)' : 'none',
-                        WebkitBackgroundClip: currentIndex >= titleText.length ? 'text' : 'unset',
-                        WebkitTextFillColor: currentIndex >= titleText.length ? 'transparent' : 'white',
-                        backgroundClip: currentIndex >= titleText.length ? 'text' : 'unset',
-                        display: 'inline-block',
-                        width: '100%',
-                        transition: currentIndex >= titleText.length 
-                          ? 'background-image 0.8s ease-in-out, -webkit-background-clip 0.8s ease-in-out, background-clip 0.8s ease-in-out, -webkit-text-fill-color 0.8s ease-in-out' 
-                          : 'none',
-                      }}
+                        style={{
+                          backgroundImage: showLogo && currentIndex >= titleText.length 
+                            ? (lineIndex === 0 
+                                ? 'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 35%, rgba(255, 217, 51, 1) 45%, rgba(255, 153, 0, 1) 50%, rgba(255, 217, 51, 1) 55%, #FFFFFF 65%, #FFFFFF 100%)' 
+                                : 'linear-gradient(90deg, #C0C0C0 0%, #FFFFFF 50%, #A0A0A0 100%)')
+                            : 'none',
+                          WebkitBackgroundClip: showLogo && currentIndex >= titleText.length ? 'text' : 'unset',
+                          WebkitTextFillColor: showLogo && currentIndex >= titleText.length ? 'transparent' : 'white',
+                          backgroundClip: showLogo && currentIndex >= titleText.length ? 'text' : 'unset',
+                          color: showLogo && currentIndex >= titleText.length ? 'transparent' : 'white',
+                          display: 'inline-block',
+                          width: '100%',
+                          transition: showLogo && currentIndex >= titleText.length 
+                            ? 'background-image 0.8s ease-in-out, -webkit-background-clip 0.8s ease-in-out, background-clip 0.8s ease-in-out, -webkit-text-fill-color 0.8s ease-in-out' 
+                            : 'none',
+                        }}
                     >
                       {line}
                       {showCursorOnThisLine && (
