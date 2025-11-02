@@ -134,7 +134,6 @@ export default function Hero() {
                       width: '4px',
                       height: `${baseHeight}px`,
                       background: 'white',
-                      boxShadow: '0 0 8px rgba(255, 255, 255, 0.5), 0 0 16px rgba(255, 255, 255, 0.3)',
                       transformOrigin: 'center',
                     }}
                     initial={{ scaleY: 0.3 }}
