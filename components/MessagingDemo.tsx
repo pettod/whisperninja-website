@@ -19,6 +19,7 @@ export default function MessagingDemo() {
   const [animationStep, setAnimationStep] = useState(0)
   const [hasStarted, setHasStarted] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
+  const messagesContainerRef = useRef<HTMLDivElement>(null)
 
   // Detect when component comes into view
   useEffect(() => {
@@ -202,8 +203,35 @@ export default function MessagingDemo() {
     }
   }, [hasStarted])
 
+  // Auto-scroll messages container to bottom when messages change
+  useEffect(() => {
+    if (messagesContainerRef.current) {
+      messagesContainerRef.current.scrollTo({
+        top: messagesContainerRef.current.scrollHeight,
+        behavior: 'smooth'
+      })
+    }
+  }, [messages])
+
   return (
-    <section className="py-24 relative overflow-hidden">
+    <>
+      <style dangerouslySetInnerHTML={{__html: `
+        .messages-scrollable::-webkit-scrollbar {
+          width: 6px;
+        }
+        .messages-scrollable::-webkit-scrollbar-track {
+          background: rgba(255, 255, 255, 0.05);
+          border-radius: 3px;
+        }
+        .messages-scrollable::-webkit-scrollbar-thumb {
+          background: rgba(255, 255, 255, 0.2);
+          border-radius: 3px;
+        }
+        .messages-scrollable::-webkit-scrollbar-thumb:hover {
+          background: rgba(255, 255, 255, 0.3);
+        }
+      `}} />
+      <section className="py-24 relative overflow-hidden">
       <motion.div 
         ref={containerRef}
         className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8"
@@ -213,14 +241,15 @@ export default function MessagingDemo() {
         transition={{ duration: 0.6 }}
       >
         <div 
-          className="border border-gray-600 rounded-2xl overflow-hidden shadow-2xl"
+          className="border border-gray-600 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
           style={{
             background: 'radial-gradient(circle at center, rgba(35, 30, 65, 0.95) 0%, rgba(0, 0, 0, 0.95) 100%)',
+            height: '600px',
           }}
         >
           {/* Chat Header */}
           <div 
-            className="border-b border-gray-600 px-6 py-4 flex items-center justify-center gap-3"
+            className="border-b border-gray-600 px-6 py-4 flex items-center justify-center gap-3 flex-shrink-0"
             style={{
               background: 'linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(28, 24, 55, 0.8) 50%, rgba(0, 0, 0, 0.8) 100%)',
             }}
@@ -235,7 +264,14 @@ export default function MessagingDemo() {
           </div>
 
           {/* Messages Container - with absolute positioned waveform overlay */}
-          <div className="relative px-6 py-4 space-y-4 min-h-[400px] flex flex-col">
+          <div 
+            ref={messagesContainerRef}
+            className="messages-scrollable relative px-6 py-4 space-y-4 flex-1 min-h-0 overflow-y-auto flex flex-col"
+            style={{
+              scrollbarWidth: 'thin',
+              scrollbarColor: 'rgba(255, 255, 255, 0.2) rgba(255, 255, 255, 0.05)',
+            }}
+          >
             {/* Messages */}
             {messages.map((message, index) => (
               <motion.div
@@ -340,11 +376,12 @@ export default function MessagingDemo() {
           </div>
 
           {/* Input Field */}
-          <div className="border-t border-gray-600 px-6 py-4">
+          <div className="border-t border-gray-600 px-6 py-4 flex-shrink-0">
             <div 
-              className="flex items-center gap-3 rounded-full px-4 py-3"
+              className={`flex gap-3 rounded-full px-4 py-3 ${transcribedText ? 'items-end' : 'items-center'}`}
               style={{
                 backgroundColor: 'rgba(25, 25, 40, 0.7)',
+                minHeight: '48px',
               }}
             >
               <AnimatePresence mode="wait">
@@ -428,6 +465,7 @@ export default function MessagingDemo() {
         </div>
       </motion.div>
     </section>
+    </>
   )
 }
 
