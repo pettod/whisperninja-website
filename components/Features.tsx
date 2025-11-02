@@ -5,8 +5,8 @@ import { useRef, useEffect } from 'react'
 
 const features = [
   {
-    title: 'Local processing',
-    description: '100% offline processing, no data leaves your device, 100% private.',
+    title: 'Private',
+    description: '100% local processing, no data leaves your device.',
     icon: '',
   },
   {

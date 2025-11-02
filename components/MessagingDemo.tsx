@@ -1,0 +1,370 @@
+'use client'
+
+import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useEffect } from 'react'
+import Image from 'next/image'
+
+interface Message {
+  id: number
+  text: string
+  sender: 'mom' | 'you'
+  timestamp: string
+}
+
+export default function MessagingDemo() {
+  const [messages, setMessages] = useState<Message[]>([])
+  const [isRecording, setIsRecording] = useState(false)
+  const [transcribedText, setTranscribedText] = useState('')
+  const [showWaves, setShowWaves] = useState(false)
+  const [animationStep, setAnimationStep] = useState(0)
+
+  useEffect(() => {
+    let isMounted = true
+    
+    const sequence = async () => {
+      if (!isMounted) return
+      
+      // Start with empty chat, then mom sends first message
+      await new Promise(resolve => setTimeout(resolve, 1000))
+      if (!isMounted) return
+      
+      setMessages([
+        {
+          id: 1,
+          text: "Hey! How's your day going? ❤️",
+          sender: "mom",
+          timestamp: "2:30 PM"
+        }
+      ])
+      
+      // Wait a bit, then start recording
+      await new Promise(resolve => setTimeout(resolve, 1500))
+      if (!isMounted) return
+      
+      setAnimationStep(1)
+      setIsRecording(true)
+      setShowWaves(true)
+
+      // Simulate talking/recording for 3 seconds
+      await new Promise(resolve => setTimeout(resolve, 3000))
+      if (!isMounted) return
+      
+      // Stop recording, show transcribed text
+      setAnimationStep(2)
+      setIsRecording(false)
+      setShowWaves(false)
+      
+      // Pop up the transcribed text smoothly
+      const textToType = "Thanks mom! Everything is great, just been busy with work."
+      // Small delay before text appears
+      await new Promise(resolve => setTimeout(resolve, 200))
+      if (!isMounted) return
+      setTranscribedText(textToType)
+      
+      // Longer pause after text is added, then press button
+      await new Promise(resolve => setTimeout(resolve, 2000))
+      if (!isMounted) return
+      setAnimationStep(3)
+
+      // Send message after button press
+      await new Promise(resolve => setTimeout(resolve, 500))
+      if (!isMounted) return
+      
+      setMessages(prev => {
+        const newMessage: Message = {
+          id: prev.length + 1,
+          text: textToType,
+          sender: "you",
+          timestamp: "2:32 PM"
+        }
+        return [...prev, newMessage]
+      })
+      setTranscribedText('')
+      setAnimationStep(0)
+      
+      // Wait, then mom responds
+      await new Promise(resolve => setTimeout(resolve, 2000))
+      if (!isMounted) return
+      
+      setMessages(prev => {
+        const momMessage: Message = {
+          id: prev.length + 1,
+          text: "That's great to hear! Let me know if you need anything 😊",
+          sender: "mom",
+          timestamp: "2:33 PM"
+        }
+        return [...prev, momMessage]
+      })
+      
+      // Wait, then start recording again for user's second response
+      await new Promise(resolve => setTimeout(resolve, 2000))
+      if (!isMounted) return
+      
+      setAnimationStep(1)
+      setIsRecording(true)
+      setShowWaves(true)
+
+      // Simulate talking/recording for 3 seconds
+      await new Promise(resolve => setTimeout(resolve, 3000))
+      if (!isMounted) return
+      
+      // Stop recording, show transcribed text
+      setAnimationStep(2)
+      setIsRecording(false)
+      setShowWaves(false)
+      
+      // Pop up the second transcribed text smoothly
+      const textToType2 = "Thanks mom! I'll let you know."
+      await new Promise(resolve => setTimeout(resolve, 200))
+      if (!isMounted) return
+      setTranscribedText(textToType2)
+      
+      // Wait, then press button
+      await new Promise(resolve => setTimeout(resolve, 2000))
+      if (!isMounted) return
+      setAnimationStep(3)
+
+      // Send second message after button press
+      await new Promise(resolve => setTimeout(resolve, 500))
+      if (!isMounted) return
+      
+      setMessages(prev => {
+        const newMessage: Message = {
+          id: prev.length + 1,
+          text: textToType2,
+          sender: "you",
+          timestamp: "2:34 PM"
+        }
+        return [...prev, newMessage]
+      })
+      
+      // Keep messages stacked, only clear input/recording states
+      setTranscribedText('')
+      setAnimationStep(0)
+      setIsRecording(false)
+      setShowWaves(false)
+      
+      // Wait before resetting everything to loop the animation
+      await new Promise(resolve => setTimeout(resolve, 3000))
+      if (!isMounted) return
+      
+      // Only reset once at the end to restart the whole animation
+      setMessages([])
+      setTranscribedText('')
+      setAnimationStep(0)
+      setIsRecording(false)
+      setShowWaves(false)
+      
+      // Recursively call sequence to loop, but only after previous sequence completes
+      if (isMounted) {
+        sequence()
+      }
+    }
+
+    sequence()
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
+  return (
+    <section className="py-24 relative overflow-hidden">
+      <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-black/90 border border-white/20 rounded-2xl overflow-hidden shadow-2xl">
+          {/* Chat Header */}
+          <div className="bg-black/50 border-b border-white/10 px-6 py-4 flex items-center justify-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white font-bold">
+              M
+            </div>
+            <div>
+              <div className="text-white font-semibold">Mom</div>
+              <div className="text-white/60 text-xs">Online</div>
+            </div>
+          </div>
+
+          {/* Messages Container - with absolute positioned waveform overlay */}
+          <div className="relative px-6 py-4 space-y-4 min-h-[400px] flex flex-col">
+            {/* Messages */}
+            {messages.map((message, index) => (
+              <motion.div
+                key={message.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className={`flex gap-3 ${message.sender === 'mom' ? '' : 'flex-row-reverse'}`}
+              >
+                {message.sender === 'mom' && (
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+                    M
+                  </div>
+                )}
+                <div
+                  className={`max-w-[70%] rounded-2xl px-4 py-2 ${
+                    message.sender === 'mom'
+                      ? 'bg-white/10 text-white'
+                      : 'bg-blue-500 text-white'
+                  }`}
+                >
+                  <p className="text-sm">{message.text}</p>
+                  <p className={`text-xs mt-1 ${message.sender === 'mom' ? 'text-white/60' : 'text-blue-100'}`}>
+                    {message.timestamp}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+
+            {/* Audio Wave Visualization - Absolutely positioned on top, always centered, not scrollable */}
+            <AnimatePresence>
+              {showWaves && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
+                >
+                  <div className="flex items-center justify-center">
+                    <div className="flex flex-col items-center justify-center gap-2 px-4 py-3 bg-black/85 rounded-2xl min-h-[96px] border border-white/10">
+                      <div className="flex items-center gap-2" style={{ height: '80px' }}>
+                        {[...Array(20)].map((_, i) => {
+                          // Generate stable random values for each bar based on index
+                          const seed = (i * 7 + 13) % 100
+                          const baseHeight = 16 + (i % 10) * 3
+                          const maxHeight = 80
+                          
+                          const variation1 = 0.3 + (seed * 0.003)
+                          const variation2 = 0.5 + (seed * 0.004)
+                          const variation3 = 0.8 + (seed * 0.005)
+                          const variation4 = 0.6 + (seed * 0.0035)
+                          const variation5 = 0.4 + (seed * 0.004)
+                          
+                          const heights = [
+                            baseHeight * variation1,
+                            baseHeight * variation2,
+                            baseHeight * variation3,
+                            baseHeight * variation4,
+                            baseHeight * variation5,
+                            baseHeight * variation2,
+                            baseHeight * variation1,
+                          ].map(h => Math.min(maxHeight, Math.max(16, h)))
+                          
+                          return (
+                            <div
+                              key={i}
+                              className="relative"
+                              style={{ width: '4px', height: '80px' }}
+                            >
+                              <motion.div
+                                className="w-1 bg-blue-500 rounded-full absolute"
+                                style={{ 
+                                  width: '4px',
+                                  top: '50%',
+                                  transform: 'translateY(-50%)',
+                                  transformOrigin: 'center center',
+                                }}
+                                animate={{
+                                  height: heights.map(h => `${h}px`),
+                                }}
+                                transition={{
+                                  duration: 0.4 + (seed % 3) * 0.1,
+                                  repeat: Infinity,
+                                  delay: i * 0.03,
+                                  ease: 'easeInOut',
+                                }}
+                              />
+                            </div>
+                          )
+                        })}
+                      </div>
+                      <span className="text-white/70 text-xs leading-tight">Listening...</span>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Input Field */}
+          <div className="border-t border-white/10 px-6 py-4">
+            <div className="flex items-center gap-3 bg-white/5 rounded-full px-4 py-3">
+              <AnimatePresence mode="wait">
+                {transcribedText ? (
+                  <motion.div
+                    key="text"
+                    className="flex-1 relative pointer-events-none"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{
+                      duration: 0.4,
+                      ease: 'easeOut',
+                    }}
+                  >
+                    <div className="w-full bg-transparent text-white text-sm flex items-center relative">
+                      <span className="text-white text-sm">{transcribedText}</span>
+                      <motion.span
+                        className="inline-block w-0.5 h-4 bg-white ml-1"
+                        animate={{ opacity: [1, 1, 0, 0] }}
+                        transition={{
+                          duration: 1,
+                          repeat: Infinity,
+                          ease: 'linear',
+                          times: [0, 0.5, 0.5, 1],
+                        }}
+                      />
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="placeholder"
+                    className="flex-1 pointer-events-none"
+                    initial={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <div className="bg-transparent text-white/40 text-sm flex items-center">
+                      <motion.span
+                        className="inline-block w-0.5 h-4 bg-white"
+                        animate={{ opacity: [1, 1, 0, 0] }}
+                        transition={{
+                          duration: 1,
+                          repeat: Infinity,
+                          ease: 'linear',
+                          times: [0, 0.5, 0.5, 1],
+                        }}
+                      />
+                      <span>Type a message...</span>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              <motion.div
+                animate={animationStep === 3 ? { scale: [1, 1.2, 1] } : {}}
+                transition={{ duration: 0.3 }}
+                className={`w-8 h-8 rounded-full flex items-center justify-center pointer-events-none ${
+                  transcribedText
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-white/10 text-white/40'
+                }`}
+              >
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                  />
+                </svg>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
