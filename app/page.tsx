@@ -12,21 +12,29 @@ export default function Home() {
   const [animationsComplete, setAnimationsComplete] = useState(false)
   
   // Generate star positions - shared across all sections
+  // Using deterministic seeded random to avoid hydration mismatches
   const stars = useMemo(() => {
     const starArray = []
     const starCount = 150
     
+    // Seeded random function for deterministic values
+    const seededRandom = (seed: number) => {
+      const x = Math.sin(seed) * 10000
+      return x - Math.floor(x)
+    }
+    
     for (let i = 0; i < starCount; i++) {
-      const size = Math.random() * 2 + 0.5
-      const isBright = Math.random() > 0.85
-      const isSlow = Math.random() > 0.7
+      const seed = i * 137.508 // Golden angle multiplier for better distribution
+      const size = Math.round((seededRandom(seed) * 2 + 0.5) * 1000) / 1000
+      const isBright = seededRandom(seed + 1) > 0.85
+      const isSlow = seededRandom(seed + 2) > 0.7
       
       starArray.push({
         id: i,
-        left: `${Math.random() * 100}%`,
-        top: `${Math.random() * 100}%`,
+        left: `${Math.round(seededRandom(seed + 3) * 10000) / 100}%`,
+        top: `${Math.round(seededRandom(seed + 4) * 10000) / 100}%`,
         size: `${size}px`,
-        delay: `${Math.random() * 3}s`,
+        delay: `${Math.round(seededRandom(seed + 5) * 3000) / 1000}s`,
         bright: isBright,
         slow: isSlow,
       })
