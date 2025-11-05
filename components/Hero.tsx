@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 
-const titleText = "Write 3x faster, without\nlosing a thought."
+const titleText = "Write 4x faster, without\nlosing a thought."
 
 export default function Hero() {
   const [showText, setShowText] = useState(false)

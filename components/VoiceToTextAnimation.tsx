@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { useState, useEffect } from 'react'
 
-const sampleText = "Write 3x faster, without losing a thought."
+const sampleText = "Write 4x faster, without losing a thought."
 
 export default function VoiceToTextAnimation() {
   const [showText, setShowText] = useState(false)
