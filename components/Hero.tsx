@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 
-const titleText = "Write 4x faster, without\nlosing a thought."
+const titleText = "Write 4x faster, without\na keyboard."
 
 export default function Hero() {
   const [showText, setShowText] = useState(false)
@@ -155,7 +155,7 @@ export default function Hero() {
             {/* Text appearing letter by letter */}
             <div className={`${showText ? 'opacity-100 h-auto' : 'opacity-0 h-0'} transition-all duration-500`}>
               <motion.h1 
-                className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight"
+                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight"
                 style={{
                   color: currentIndex < titleText.length ? 'white' : 'transparent',
                   textShadow: '0 2px 4px rgba(0,0,0,0.3), 0 0 40px rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.4), 0 0 60px rgba(255,255,255,0.1)',
