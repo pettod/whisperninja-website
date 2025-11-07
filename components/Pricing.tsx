@@ -6,9 +6,10 @@ interface PolarCheckoutButtonProps {
   productId: string
   text?: string
   variant?: 'white' | 'black'
+  onClickOverride?: () => void
 }
 
-function PolarCheckoutButton({ productId, text = 'Buy Now', variant = 'black' }: PolarCheckoutButtonProps) {
+function PolarCheckoutButton({ productId, text = 'Buy Now', variant = 'black', onClickOverride }: PolarCheckoutButtonProps) {
   // Replace this with your actual Polar.sh checkout button integration
   // Example: Using Polar.sh embed script or API
   const handleCheckout = () => {
@@ -16,6 +17,8 @@ function PolarCheckoutButton({ productId, text = 'Buy Now', variant = 'black' }:
     // You'll need to implement this based on Polar.sh's documentation
     window.open(`https://polar.sh/checkout/${productId}`, '_blank')
   }
+
+  const clickHandler = onClickOverride ?? handleCheckout
 
   const isWhite = variant === 'white'
   const buttonClasses = isWhite
@@ -25,7 +28,7 @@ function PolarCheckoutButton({ productId, text = 'Buy Now', variant = 'black' }:
   return (
     <motion.button
       whileTap={{ scale: 0.98 }}
-      onClick={handleCheckout}
+      onClick={clickHandler}
       className={buttonClasses}
       style={!isWhite ? {
         transition: 'box-shadow 0.3s ease',
@@ -57,7 +60,7 @@ const pricingPlans = [
   },
   {
     name: 'Pro',
-    price: '$19',
+    price: '$15',
     period: 'lifetime',
     features: [
       'Works on 1 macOS device',
@@ -69,6 +72,7 @@ const pricingPlans = [
 ]
 
 export default function Pricing() {
+  const dmgDownloadLink = process.env.NEXT_PUBLIC_DMG_DOWNLOAD_LINK || 'https://whisperninja.s3.eu-west-2.amazonaws.com/WhisperNinja.dmg'
   return (
     <section id="pricing" className="py-24 relative overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -120,6 +124,11 @@ export default function Pricing() {
                   <PolarCheckoutButton
                     productId={plan.productId}
                     text={plan.name === 'Free' ? 'Download Free' : `Get ${plan.name}`}
+                    onClickOverride={plan.name === 'Free'
+                      ? () => {
+                          window.location.href = dmgDownloadLink
+                        }
+                      : undefined}
                     variant={isPro ? 'black' : 'white'}
                   />
                 </div>

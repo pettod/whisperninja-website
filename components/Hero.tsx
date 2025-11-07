@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useState, useEffect } from 'react'
 
 const titleText = "Write 4x faster, without\na keyboard."
+const dmgDownloadLink = process.env.DMG_DOWNLOAD_LINK || 'https://whisperninja.s3.eu-west-2.amazonaws.com/WhisperNinja.dmg'
 
 export default function Hero() {
   const [showText, setShowText] = useState(false)
@@ -248,6 +249,9 @@ export default function Hero() {
           >
             <motion.button
               whileTap={{ scale: 0.98 }}
+              onClick={() => {
+                window.location.href = dmgDownloadLink
+              }}
               className="bg-gray-200 text-black px-10 py-5 font-semibold text-lg rounded-xl flex items-center gap-3 shadow-md border border-gray-300 cursor-pointer transition-all duration-[300ms] ease-in-out hover:bg-white hover:border-gray-400"
             >
               <svg 
