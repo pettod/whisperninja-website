@@ -68,10 +68,9 @@ export default function Hero() {
       
       {/* Bright orange-yellow glowing bubble behind logo */}
       <motion.div 
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full pointer-events-none blur-3xl"
+        className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[5%] sm:-translate-y-[15%] lg:-translate-y-[25%] w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] lg:w-[600px] lg:h-[600px] rounded-full pointer-events-none blur-3xl"
         style={{
           background: 'radial-gradient(circle, rgba(255, 217, 51, 0.5) 0%, rgba(255, 153, 0, 0.35) 25%, rgba(255, 128, 0, 0.2) 50%, transparent 75%)',
-          transform: 'translate(-50%, -25%)',
           filter: 'blur(80px)',
         }}
         initial={{ opacity: 0 }}
@@ -79,7 +78,7 @@ export default function Hero() {
         transition={{ duration: 0.6 }}
       ></motion.div>
       
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -96,7 +95,7 @@ export default function Hero() {
               alt="WhisperNinja Logo"
               width={240}
               height={240}
-              className="object-contain"
+              className="object-contain w-32 h-32 sm:w-48 sm:h-48 lg:w-60 lg:h-60"
               priority
             />
           </motion.div>
