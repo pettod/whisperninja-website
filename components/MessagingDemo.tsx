@@ -18,6 +18,7 @@ export default function MessagingDemo() {
   const [showWaves, setShowWaves] = useState(false)
   const [animationStep, setAnimationStep] = useState(0)
   const [hasStarted, setHasStarted] = useState(false)
+  const [showVideo, setShowVideo] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const messagesContainerRef = useRef<HTMLDivElement>(null)
 
@@ -212,6 +213,26 @@ export default function MessagingDemo() {
       })
     }
   }, [messages])
+
+  useEffect(() => {
+    if (!showVideo) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowVideo(false)
+      }
+    }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [showVideo])
 
   return (
     <>
@@ -469,7 +490,60 @@ export default function MessagingDemo() {
           </div>
         </div>
       </motion.div>
+      <motion.div
+        className="mt-16 text-center px-4"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6 }}
+      >
+        <p className="text-lg md:text-xl text-white/80 mb-6">
+          Experience how easy it is to chat naturally with your voice
+        </p>
+        <motion.button
+          className="inline-flex items-center gap-2 rounded-full bg-gray-200 text-black px-8 py-3.5 font-semibold text-lg shadow-md border border-gray-300 cursor-pointer transition-colors duration-300 ease-in-out hover:bg-white hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white/60"
+          onClick={() => setShowVideo(true)}
+        >
+          Watch in action
+        </motion.button>
+      </motion.div>
     </section>
+      <AnimatePresence>
+        {showVideo && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm px-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowVideo(false)}
+          >
+            <button
+              onClick={() => setShowVideo(false)}
+              className="absolute top-6 right-6 text-white/90 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              style={{ fontSize: '2.5rem', lineHeight: 1 }}
+            >
+              <span className="sr-only">Close video</span>
+              <span aria-hidden="true" style={{ fontWeight: 600 }}>×</span>
+            </button>
+            <motion.div
+              className="relative w-full max-w-4xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl"
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 25 }}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <iframe
+                className="h-full w-full border border-gray-500 rounded-2xl"
+                src="https://www.youtube.com/embed/bkEU-7HLLpE?autoplay=1"
+                title="WhisperNinja demo"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   )
 }
