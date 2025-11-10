@@ -89,7 +89,7 @@ export default function Home() {
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight">
                 Demo
               </h2>
-              <p className="text-lg md:text-xl text-white/70">
+              <p className="text-lg md:text-xl text-white/70 font-light">
                 Don't type, just speak
               </p>
             </motion.div>

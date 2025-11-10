@@ -497,7 +497,7 @@ export default function MessagingDemo() {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.6 }}
       >
-        <p className="text-lg md:text-xl text-white/80 mb-6">
+        <p className="text-lg md:text-xl text-white/80 mb-6 font-light">
           Experience how easy it is to vibe type with your voice
         </p>
         <motion.button
