@@ -27,6 +27,7 @@ export default function RootLayout({
           name="description"
           content="Write 4x faster, without a keyboard. AI powered voice-to-text in any app. 100% private, 100 languages."
         />
+        <link rel="canonical" href="https://whisperninja.app/" />
       </head>
       <body className={inter.className}>{children}</body>
     </html>
