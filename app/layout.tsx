@@ -6,11 +6,11 @@ const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'WhisperNinja - AI voice-to-text tool',
-  description: 'Dictation app. Speak and your voice will be dictated on any app.',
-  keywords: 'app, software, license, purchase',
+  description: 'Write 4x faster, without a keyboard. AI powered voice-to-text in any app. 100% private, 100 languages.',
+  keywords: 'app, software, voice-to-text, dictation, transcription, speech-to-text, AI, privacy, language, productivity',
   openGraph: {
     title: 'WhisperNinja',
-    description: 'Dictation app. Speak and your voice will be dictated on any app.',
+    description: 'Write 4x faster, without a keyboard. AI powered voice-to-text in any app. 100% private, 100 languages.',
     type: 'website',
   },
 }
@@ -22,6 +22,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <meta
+          name="description"
+          content="Write 4x faster, without a keyboard. AI powered voice-to-text in any app. 100% private, 100 languages."
+        />
+      </head>
       <body className={inter.className}>{children}</body>
     </html>
   )
