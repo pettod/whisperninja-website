@@ -5,7 +5,7 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'WhisperNinja',
+  title: 'WhisperNinja - AI voice-to-text tool',
   description: 'Dictation app. Speak and your voice will be dictated on any app.',
   keywords: 'app, software, license, purchase',
   openGraph: {
