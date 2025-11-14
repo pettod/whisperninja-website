@@ -123,7 +123,7 @@ export default function Pricing() {
                   </ul>
                   <PolarCheckoutButton
                     productId={plan.productId}
-                    text={plan.name === 'Free' ? 'Download Free (Beta)' : `Get ${plan.name}`}
+                    text={plan.name === 'Free' ? 'Download Free' : `Get ${plan.name}`}
                     onClickOverride={plan.name === 'Free'
                       ? () => {
                           window.location.href = dmgDownloadLink
