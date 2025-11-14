@@ -251,7 +251,7 @@ export default function Hero() {
               onClick={() => {
                 window.location.href = dmgDownloadLink
               }}
-              className="bg-gray-200 text-black px-10 py-5 font-semibold text-lg rounded-xl flex items-center gap-3 shadow-md border border-gray-300 cursor-pointer transition-all duration-[300ms] ease-in-out hover:bg-white hover:border-gray-400"
+              className="bg-gray-200 text-black px-10 py-3.5 font-semibold text-lg rounded-xl flex items-center gap-3 shadow-md border border-gray-300 cursor-pointer transition-all duration-[300ms] ease-in-out hover:bg-white hover:border-gray-400"
             >
               <svg 
                 className="w-5 h-5" 
