@@ -501,7 +501,7 @@ export default function MessagingDemo() {
           Experience how easy it is to vibe type with your voice
         </p>
         <motion.button
-          className="inline-flex items-center gap-2 rounded-full bg-gray-200 text-black px-8 py-3.5 font-semibold text-lg shadow-md border border-gray-300 cursor-pointer transition-colors duration-300 ease-in-out hover:bg-white hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white/60"
+          className="inline-flex items-center gap-2 rounded-xl bg-gray-200 text-black px-8 py-3.5 font-semibold text-lg shadow-md border border-gray-300 cursor-pointer transition-colors duration-300 ease-in-out hover:bg-white hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white/60"
           onClick={() => setShowVideo(true)}
         >
           Watch in action
