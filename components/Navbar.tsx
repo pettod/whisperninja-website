@@ -12,7 +12,20 @@ export default function Navbar() {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
-    setIsMobileMenuOpen(false) // Close mobile menu when link is clicked
+    
+    // If mobile menu is open, close it first and wait for animation
+    if (isMobileMenuOpen) {
+      setIsMobileMenuOpen(false)
+      // Wait for menu animation to complete before scrolling
+      setTimeout(() => {
+        scrollToSection(href)
+      }, 350)
+    } else {
+      scrollToSection(href)
+    }
+  }
+
+  const scrollToSection = (href: string) => {
     const element = document.querySelector(href)
     if (element) {
       const navbarHeight = 80 // Approximate navbar height
