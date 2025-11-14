@@ -333,6 +333,24 @@ export default function MessagingDemo() {
                 >
                   <div className="flex items-center justify-center">
                     <div className="flex flex-col items-center justify-center gap-2 px-4 py-3 bg-black/85 rounded-2xl min-h-[96px] border border-gray-500/60">
+                      {/* Microphone Icon */}
+                      <motion.div
+                        initial={{ scale: 0.8, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0.8, opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="mb-1"
+                      >
+                        <svg
+                          className="w-6 h-6 text-blue-500"
+                          fill="currentColor"
+                          viewBox="0 0 24 24"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                          <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+                        </svg>
+                      </motion.div>
                       <div className="flex items-center gap-2" style={{ height: '80px' }}>
                         {[...Array(12)].map((_, i) => {
                           // Generate stable random values for each bar based on index
