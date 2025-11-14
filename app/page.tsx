@@ -7,6 +7,7 @@ import Features from '@/components/Features'
 import Pricing from '@/components/Pricing'
 import Footer from '@/components/Footer'
 import MessagingDemo from '@/components/MessagingDemo'
+import Navbar from '@/components/Navbar'
 
 export default function Home() {
   const [animationsComplete, setAnimationsComplete] = useState(false)
@@ -75,9 +76,10 @@ export default function Home() {
       
       {/* Content sections - transparent backgrounds to show stars */}
       <div className="relative" style={{ zIndex: 2 }}>
+        <Navbar />
         <Hero />
         {/* Demo Section */}
-        <section className="pt-24 pb-0 relative overflow-hidden">
+        <section id="demo" className="pt-24 pb-0 relative overflow-hidden">
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
