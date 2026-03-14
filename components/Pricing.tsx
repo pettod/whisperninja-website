@@ -128,7 +128,13 @@ export default function Pricing() {
                       ? () => {
                           window.location.href = dmgDownloadLink
                         }
-                      : undefined}
+                      : plan.name === 'Pro'
+                        ? () => {
+                            const url = process.env.NEXT_PUBLIC_POLAR_PRODUCTION
+                            if (url) window.open(url, '_blank')
+                            else window.open(`https://polar.sh/checkout/${plan.productId}`, '_blank')
+                          }
+                        : undefined}
                     variant={isPro ? 'black' : 'white'}
                   />
                 </div>
