@@ -43,6 +43,7 @@ next-env.d.ts
 *.svg
 *.webp
 *.ico
+!public/logo.png
 
 # video
 *.mp4
